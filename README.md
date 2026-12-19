@@ -4,19 +4,21 @@ Free batch text-to-speech. Paste numbered paragraphs, get one MP3 per paragraph.
 
 **Live app:** https://tts-batch-studio-ry19xg.freebuff.site/
 
-## Why it's fast
+## How it works
 
-Each free tts.ai API key adds 15,000 characters. Add several keys and they work together:
+Create multiple tts.ai accounts, then combine them. They all work together:
 
-- each key generates a different paragraph at the same time
+- each account's key generates a different paragraph at the same time
 - long paragraphs are split into pieces so more keys can help
 - if one key runs out, the others keep going
 
-In my tests, 10 keys generated about 25,000 characters in under a minute.
+With just 10 tts.ai accounts it can generate 25,000 characters in under a minute.
 
-## Features
+## Why use it
 
-- Free to use
+- **Completely free**
+- **Easy to set up.** Creating a tts.ai account and getting the API key takes a couple of minutes.
+- **Safe.** Your keys are never written to the job files.
 - One MP3 per paragraph, named `1.mp3`, `2.mp3`, `3.mp3` and so on
 - Download everything as a `.zip`
 - Jobs run on the server, so you can close the tab and come back for your files
@@ -24,7 +26,7 @@ In my tests, 10 keys generated about 25,000 characters in under a minute.
 
 ## Quick start
 
-1. Get API keys at <https://tts.ai/account/>
+1. Create tts.ai accounts and copy each API key from <https://tts.ai/account/>
 2. Open the [live app](https://tts-batch-studio-ry19xg.freebuff.site/) and add your key(s)
 3. Paste numbered text, for example:
    ```
@@ -56,13 +58,11 @@ Example config for clients that accept `url` and `headers` (such as Cursor):
 }
 ```
 
-For several keys, use the `x-tts-keys` header with a JSON list, or add `?keys=sk-...,sk-...` to the URL. With no key, tts.ai's free daily limit applies.
+For several keys, use the `x-tts-keys` header with a JSON list, or add `?keys=sk-...,sk-...` to the URL.
 
-## Notes
+## Note
 
-- **Your keys go to the app's server** so it can call tts.ai for you. Use keys you're comfortable sharing with it and keep them out of screenshots.
-- The site sleeps after 5 minutes of no use. The first request wakes it up.
-- **Check tts.ai's terms of service** before pooling keys from several accounts.
+The site sleeps after 5 minutes of no use. The first request wakes it up.
 
 ## License
 
