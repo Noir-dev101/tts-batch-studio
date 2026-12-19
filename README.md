@@ -60,6 +60,10 @@ Example config for clients that accept `url` and `headers` (such as Cursor):
 
 For several keys, use the `x-tts-keys` header with a JSON list, or add `?keys=sk-...,sk-...` to the URL.
 
+## Questions or ideas?
+
+If you have any questions, or you know a way I can improve it, please [open an issue](https://github.com/reponsemay25-star/tts-batch-studio/issues). Bug reports, feature requests and tips are all welcome.
+
 ## Note
 
 The site sleeps after 5 minutes of no use. The first request wakes it up.
