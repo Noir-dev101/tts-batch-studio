@@ -62,7 +62,7 @@ For several keys, use the `x-tts-keys` header with a JSON list, or add `?keys=sk
 
 ## Questions or ideas?
 
-If you have any questions, or you know a way I can improve it, please [open an issue](https://github.com/reponsemay25-star/tts-batch-studio/issues). Bug reports, feature requests and tips are all welcome.
+If you have any questions, or you know a way I can improve it, please [open an issue](https://github.com/Noir-dev101/tts-batch-studio/issues). Bug reports, feature requests and tips are all welcome.
 
 ## Note
 
