@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TTS Batch Studio</title>
+    <meta
+      name="description"
+      content="Paste numbered paragraphs and get one MP3 file per paragraph, made with tts.ai."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1119'/%3E%3Cg fill='%2349e0c2'%3E%3Crect x='7' y='12' width='3' height='8' rx='1.5'/%3E%3Crect x='13' y='8' width='3' height='16' rx='1.5'/%3E%3Crect x='19' y='11' width='3' height='10' rx='1.5'/%3E%3Crect x='25' y='14' width='3' height='4' rx='1.5'/%3E%3C/g%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div class="glow" aria-hidden="true"></div>
+
+    <header class="top">
+      <div class="top-row">
+        <div class="brand">
+          <span class="mark" aria-hidden="true"></span>
+          <span>TTS Batch Studio</span>
+        </div>
+        <span
+          id="power"
+          class="power"
+          role="status"
+          aria-live="polite"
+          title="The site sleeps after 30 minutes without use. It stays online while asleep, and any request wakes it."
+        >
+          <span class="power-dot" aria-hidden="true"></span>
+          <span id="powerText">Online</span>
+        </span>
+      </div>
+      <p class="tagline">Paste numbered text. It starts on its own and saves one MP3 per paragraph, named 1, 2, 3…</p>
+    </header>
+
+    <main class="layout">
+      <section class="card input-card">
+        <h2><span class="step">1</span> Your text</h2>
+
+        <label class="sr-only" for="input">Numbered text</label>
+        <textarea
+          id="input"
+          spellcheck="false"
+          placeholder="(1) First paragraph…&#10;&#10;(2) Second paragraph…&#10;&#10;(3) Third paragraph…"
+        ></textarea>
+
+        <div class="meta-row">
+          <span id="stats" class="stats">0 paragraphs · 0 characters</span>
+          <span class="spacer"></span>
+          <button id="exampleBtn" class="ghost small" type="button">Load example</button>
+          <button id="clearBtn" class="ghost small" type="button">Clear</button>
+        </div>
+
+        <p id="quotaNote" class="quota" hidden></p>
+
+        <div class="field">
+          <label for="voice">Voice</label>
+          <select id="voice"></select>
+        </div>
+
+        <div class="key-box">
+          <div class="key-head">
+            <label for="apiKey">Your tts.ai API keys</label>
+            <span id="keyState" class="key-state">No key</span>
+          </div>
+          <ul id="keyList" class="key-list" hidden></ul>
+          <div class="key-row">
+            <input
+              id="apiKey"
+              type="password"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="sk-tts-…"
+            />
+            <button id="keyAdd" class="ghost small" type="button">Add key</button>
+          </div>
+          <p id="keyResult" class="key-result" hidden></p>
+          <p class="note">
+            Get free keys at
+            <a href="https://tts.ai/account/" target="_blank" rel="noreferrer">tts.ai/account</a>.
+            Each key adds 15,000 characters. You can paste many keys at once; two or more keys
+            work together: each key makes a different paragraph at the same time, and long
+            paragraphs are split into pieces so more keys can help with them. If one key runs
+            out, the other keys keep going. Keys stay in this browser and go only to tts.ai.
+          </p>
+        </div>
+
+        <div class="actions">
+          <button id="generateBtn" class="primary" type="button">Generate audio</button>
+          <button id="stopBtn" class="ghost" type="button" hidden>Stop</button>
+          <button id="zipBtn" class="secondary" type="button" disabled>Download all (.zip)</button>
+          <button id="retryBtn" class="ghost" type="button" hidden>Retry failed</button>
+        </div>
+
+        <div id="progress" class="progress" hidden>
+          <div class="bar"><span id="barFill"></span></div>
+          <span id="progressText" class="progress-text"></span>
+        </div>
+
+        <p id="alert" class="alert" role="status" hidden></p>
+
+        <p class="note">
+          Paste text and it starts on its own. The site makes the audio on the server, so you can
+          close this page: the job keeps going, and each file is saved. Come back to this browser
+          to get your files.
+        </p>
+      </section>
+
+      <section class="card list-card">
+        <h2><span class="step">2</span> Audio files <span id="count" class="count"></span></h2>
+        <div id="parts" class="parts"></div>
+        <p id="empty" class="empty">No audio yet. Paste text and it starts on its own.</p>
+      </section>
+
+      <section class="card mcp-card" aria-labelledby="mcpTitle">
+        <h2 id="mcpTitle"><span class="step">3</span> Use it from an MCP client</h2>
+        <p class="mcp-lead">This site is also an MCP server. Connect an MCP client to this URL:</p>
+        <p class="mcp-url"><code id="mcpUrl">/mcp</code></p>
+        <p class="note">
+          Tools: <code>make_audio</code> turns text into MP3 files, <code>get_job</code> waits for
+          a job, <code>get_audio</code> returns one MP3, <code>list_voices</code> lists the voices,
+          and <code>cancel_job</code> stops a job. Numbered paragraphs like
+          <code>(1) … (2) …</code> become <code>1.mp3</code>, <code>2.mp3</code>, and so on.
+        </p>
+        <p class="note">
+          When nobody uses the site for 30 minutes it sleeps: it stays online, but its work
+          functions turn off. The MCP endpoint stays on. Any request to the site, or a connection
+          from your MCP client, wakes it and turns everything back on.
+        </p>
+        <details class="advanced">
+          <summary>Key and client setup</summary>
+          <p class="note">
+            Send your tts.ai key in the <code>Authorization</code> header as
+            <code>Bearer sk-…</code>, or add it to the URL as <code>?key=sk-…</code>. For several
+            keys, use <code>?keys=sk-…,sk-…</code> or the <code>x-tts-keys</code> header with a
+            JSON list. With no key, the free daily limit applies. Keys are never written to the
+            job files.
+          </p>
+          <pre class="mcp-config" id="mcpConfig"></pre>
+          <p class="note">
+            This config works in MCP clients that accept <code>url</code> and <code>headers</code>
+            under <code>mcpServers</code> (for example Cursor). Other clients can use the same URL
+            with a "Streamable HTTP" or "HTTP" MCP server connection.
+          </p>
+        </details>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>
+        Speech by <a href="https://tts.ai" target="_blank" rel="noreferrer">tts.ai</a>. Every file
+        is an MP3 named after its paragraph number.
+      </span>
+      <a class="foot-link" href="/keys.html">API keys &amp; characters left →</a>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

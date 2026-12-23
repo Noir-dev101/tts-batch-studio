@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>API keys and characters left · TTS Batch Studio</title>
+    <meta
+      name="description"
+      content="See how many characters are left on each tts.ai API key saved in this browser."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1119'/%3E%3Cg fill='%2349e0c2'%3E%3Crect x='7' y='12' width='3' height='8' rx='1.5'/%3E%3Crect x='13' y='8' width='3' height='16' rx='1.5'/%3E%3Crect x='19' y='11' width='3' height='10' rx='1.5'/%3E%3Crect x='25' y='14' width='3' height='4' rx='1.5'/%3E%3C/g%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div class="glow" aria-hidden="true"></div>
+
+    <header class="top">
+      <div class="top-row">
+        <a class="brand" href="/">
+          <span class="mark" aria-hidden="true"></span>
+          <span>TTS Batch Studio</span>
+        </a>
+        <span
+          id="power"
+          class="power"
+          role="status"
+          aria-live="polite"
+          title="The site sleeps after 30 minutes without use. It stays online while asleep, and any request wakes it."
+        >
+          <span class="power-dot" aria-hidden="true"></span>
+          <span id="powerText">Online</span>
+        </span>
+      </div>
+      <p class="tagline">
+        How many characters are left on each tts.ai API key saved in this browser.
+      </p>
+    </header>
+
+    <main class="layout keys-layout">
+      <section class="card keys-card" aria-labelledby="keysTitle">
+        <div class="keys-head">
+          <h2 id="keysTitle">Your keys &amp; characters left</h2>
+          <button id="refreshBtn" class="ghost small" type="button" hidden>Check all keys</button>
+        </div>
+
+        <p id="keysTotal" class="keys-total" aria-live="polite">Loading…</p>
+        <p id="keysAlert" class="alert" role="status" hidden></p>
+
+        <ul id="keyUsage" class="usage-list"></ul>
+
+        <p class="note">
+          Each check asks tts.ai for the account behind that key and shows the characters it reports
+          are left. The check only reads the balance, so it does not use characters. If tts.ai cannot
+          report the balance, a manual check sends a very short test line (about 10 characters) instead.
+        </p>
+        <p id="anonNote" class="note"></p>
+        <p class="note">
+          Keys stay in this browser and are shown here only in short form. To add or remove a key,
+          go to <a href="/">the main page</a>.
+        </p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>Speech by <a href="https://tts.ai" target="_blank" rel="noreferrer">tts.ai</a>.</span>
+      <a class="foot-link" href="/">← Back to TTS Batch Studio</a>
+    </footer>
+
+    <script type="module" src="keys.js"></script>
+  </body>
+</html>

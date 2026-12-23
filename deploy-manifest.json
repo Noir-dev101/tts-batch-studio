@@ -1,0 +1,41 @@
+{
+  "entrypoint": "worker/index.js",
+  "compatibilityDate": "2026-12-14",
+  "modules": [
+    {
+      "name": "worker/index.js",
+      "type": "esm",
+      "path": "worker/index.js"
+    },
+    {
+      "name": "shared/tts.js",
+      "type": "esm",
+      "path": "shared/tts.js"
+    },
+    {
+      "name": "shared/jobs.js",
+      "type": "esm",
+      "path": "shared/jobs.js"
+    },
+    {
+      "name": "shared/store-d1.js",
+      "type": "esm",
+      "path": "shared/store-d1.js"
+    },
+    {
+      "name": "shared/mcp.js",
+      "type": "esm",
+      "path": "shared/mcp.js"
+    },
+    {
+      "name": "shared/power.js",
+      "type": "esm",
+      "path": "shared/power.js"
+    }
+  ],
+  "assetsDirectory": "public",
+  "spa": false,
+  "compatibilityFlags": [
+    "global_fetch_strictly_public"
+  ]
+}
