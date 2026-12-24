@@ -71,3 +71,5 @@ The site sleeps after 5 minutes of no use. The first request wakes it up.
 ## License
 
 MIT
+
+Use at your own discretion.
